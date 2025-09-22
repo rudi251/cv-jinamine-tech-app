@@ -1,0 +1,237 @@
+/* ========== RESET & GLOBAL ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  background: #f5f7fa;
+  color: #2c3e50;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px;
+  flex: 1;
+}
+
+/* ========== HEADER ========== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  border-bottom: 1px solid #e0e0e0;
+  background: #ffffff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.header-logo {
+  font-size: 18px;
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+.header-user {
+  margin-right: 12px;
+  font-size: 14px;
+  color: #555;
+}
+
+/* ========== BUTTONS ========== */
+.btn {
+  background: #3498db;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.btn:hover {
+  background: #2980b9;
+}
+
+.btn-danger {
+  background: #e74c3c;
+}
+
+.btn-danger:hover {
+  background: #c0392b;
+}
+
+/* ========== CARD ========== */
+.card {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.card-title {
+  font-weight: 600;
+  margin-bottom: 10px;
+  font-size: 15px;
+  color: #34495e;
+}
+
+/* ========== LOGIN PAGE ========== */
+.login-page {
+  max-width: 420px;
+  margin: 80px auto;
+  text-align: center;
+  background: #ffffff;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+.welcome-text {
+  font-weight: 700;
+  margin-bottom: 6px;
+  font-size: 18px;
+  color: #2c3e50;
+}
+
+.company-name {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  color: #34495e;
+}
+
+.login-form {
+  text-align: left;
+}
+
+.input {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 16px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #f9f9f9;
+  font-size: 14px;
+  transition: border 0.2s, background 0.2s;
+}
+
+.input:focus {
+  border-color: #3498db;
+  background: #fff;
+  outline: none;
+}
+
+.error {
+  color: #e74c3c;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.forgot {
+  text-align: right;
+  margin-bottom: 12px;
+}
+
+.forgot a {
+  font-size: 12px;
+  color: #3498db;
+}
+
+.forgot a:hover {
+  text-decoration: underline;
+}
+
+.switch {
+  margin-top: 15px;
+}
+
+.switch a {
+  color: #3498db;
+  font-size: 14px;
+}
+
+.switch a:hover {
+  text-decoration: underline;
+}
+
+.contact-info {
+  margin-top: 20px;
+  font-size: 12px;
+  opacity: .8;
+  line-height: 1.6;
+}
+
+/* ========== DASHBOARD & GRID ========== */
+.grid-menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.section-title {
+  margin: 24px 0 12px;
+  font-weight: 700;
+  font-size: 16px;
+  color: #2c3e50;
+}
+
+/* ========== FORM PAGE ========== */
+.page-form {
+  max-width: 600px;
+  margin: 20px auto;
+  background: #fff;
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.page-form label {
+  font-weight: 500;
+  margin-top: 12px;
+  display: block;
+  font-size: 14px;
+  color: #2c3e50;
+}
+
+textarea.input {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.btn-group {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* Utility */
+.mt-8 { margin-top: 8px; }
+.mt-12 { margin-top: 12px; }
+.report-item { margin-bottom: 8px; }

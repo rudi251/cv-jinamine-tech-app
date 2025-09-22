@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import './App.css';
 
 const API = import.meta.env.VITE_API_URL || 'http://localhost:4000';
 
@@ -6,45 +7,48 @@ function saveToken(t){ localStorage.setItem('token', t); }
 function loadToken(){ return localStorage.getItem('token'); }
 function clearToken(){ localStorage.removeItem('token'); }
 
+/* ---------- Header ---------- */
 function Header({ user, onLogout }){
   return (
-    <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',padding:'12px 16px',borderBottom:'1px solid #eee'}}>
-      <div style={{fontWeight:'700'}}>CV.JINAMINE.TECH</div>
+    <div className="header">
+      <div className="header-logo">CV.JINAMINE.TECH</div>
       <div>
-        {user ? <>
-          <span style={{marginRight:12}}>Halo, {user.name}</span>
-          <button onClick={onLogout}>Logout</button>
-        </> : null}
+        {user ? (
+          <>
+            <span className="header-user">Halo, {user.name}</span>
+            <button className="btn btn-danger" onClick={onLogout}>Logout</button>
+          </>
+        ) : null}
       </div>
     </div>
   );
 }
 
+/* ---------- Card ---------- */
 function Card({ title, children }){
   return (
-    <div style={{border:'1px solid #e5e5e5', borderRadius:12, padding:16, marginBottom:16, boxShadow:'0 1px 2px rgba(0,0,0,0.04)'}}>
-      <div style={{fontWeight:600, marginBottom:8}}>{title}</div>
+    <div className="card">
+      <div className="card-title">{title}</div>
       <div>{children}</div>
     </div>
   );
 }
 
+/* ---------- App Root ---------- */
 export default function App(){
-  const [page, setPage] = useState('login'); // login | dashboard | create | history | notifications | detail
+  const [page, setPage] = useState('login');
   const [user, setUser] = useState(null);
   const [repairs, setRepairs] = useState([]);
   const [selected, setSelected] = useState(null);
-  const [notifications, setNotifications] = useState([]);
 
   useEffect(() => {
     const t = loadToken();
     if (t) {
-      // Attempt initial load
       fetch(`${API}/api/repairs`, { headers: { Authorization: `Bearer ${t}` }})
         .then(r => r.json())
         .then(d => {
           if (Array.isArray(d)) {
-            setUser(JSON.parse(atob(t.split('.')[1]))); // quick decode
+            setUser(JSON.parse(atob(t.split('.')[1])));
             setRepairs(d);
             setPage('dashboard');
           } else {
@@ -61,12 +65,12 @@ export default function App(){
   }
 
   return (
-    <div style={{fontFamily:'Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif'}}>
+    <div className="app">
       <Header user={user} onLogout={handleLogout} />
-      <div style={{maxWidth:960, margin:'0 auto', padding:16}}>
+      <div className="container">
         {page === 'login' && <Login onLoggedIn={(u)=>{ setUser(u); setPage('dashboard'); }} />}
         {page === 'dashboard' && <Dashboard API={API} onNavigate={setPage} repairs={repairs} setRepairs={setRepairs} setSelected={setSelected} />}
-        {page === 'create' && <CreateRepair API={API} onBack={()=>setPage('dashboard')} onCreated={(r)=>{ setPage('dashboard'); }} />}
+        {page === 'create' && <CreateRepair API={API} onBack={()=>setPage('dashboard')} onCreated={()=>setPage('dashboard')} />}
         {page === 'history' && <History API={API} onBack={()=>setPage('dashboard')} setSelected={setSelected} setPage={setPage} />}
         {page === 'notifications' && <Notifications API={API} onBack={()=>setPage('dashboard')} />}
         {page === 'detail' && <Detail API={API} onBack={()=>setPage('dashboard')} selected={selected} />}
@@ -75,6 +79,7 @@ export default function App(){
   );
 }
 
+/* ---------- Login Page ---------- */
 function Login({ onLoggedIn }) {
   const [isRegister, setIsRegister] = useState(false);
   const [form, setForm] = useState({ name:'', identifier:'', phone:'', email:'', password:'' });
@@ -109,39 +114,37 @@ function Login({ onLoggedIn }) {
   }
 
   return (
-    <div style={{maxWidth:420, margin:'60px auto', textAlign:'center', fontFamily:'sans-serif'}}>
-      <h2 style={{fontWeight:700, marginBottom:4}}>SELAMAT DATANG DI</h2>
-      <div style={{fontSize:20, marginBottom:20}}>CV.JINAMINE.TECH</div>
+    <div className="login-page">
+      <h2 className="welcome-text">SELAMAT DATANG DI</h2>
+      <div className="company-name">CV.JINAMINE.TECH</div>
       
-      <form onSubmit={submit} style={{textAlign:'left', border:'1px solid #ddd', borderRadius:12, padding:24, boxShadow:'0 2px 5px rgba(0,0,0,0.05)'}}>
+      <form onSubmit={submit} className="login-form">
         {isRegister ? (
           <>
             <label>Nama Lengkap</label>
-            <input name="name" required value={form.name} onChange={onChange} style={inputStyle} />
+            <input name="name" required value={form.name} onChange={onChange} className="input" />
             <label>Email</label>
-            <input name="email" type="email" value={form.email} onChange={onChange} style={inputStyle} />
+            <input name="email" type="email" value={form.email} onChange={onChange} className="input" />
             <label>No. Handphone</label>
-            <input name="phone" value={form.phone} onChange={onChange} style={inputStyle} />
+            <input name="phone" value={form.phone} onChange={onChange} className="input" />
             <label>Password</label>
-            <input name="password" type="password" required value={form.password} onChange={onChange} style={inputStyle} />
+            <input name="password" type="password" required value={form.password} onChange={onChange} className="input" />
           </>
         ) : (
           <>
             <label>Email / Nomor Handphone</label>
-            <input name="identifier" required value={form.identifier} onChange={onChange} style={inputStyle} placeholder="Email/Nomor Handphone" />
+            <input name="identifier" required value={form.identifier} onChange={onChange} className="input" />
             <label>Password</label>
-            <input name="password" type="password" required value={form.password} onChange={onChange} style={inputStyle} placeholder="Password" />
-            <div style={{textAlign:'right', marginBottom:12}}>
-              <a href="#" style={{fontSize:12}}>Lupa password?</a>
-            </div>
+            <input name="password" type="password" required value={form.password} onChange={onChange} className="input" />
+            <div className="forgot"><a href="#">Lupa password?</a></div>
           </>
         )}
         
-        {error && <div style={{color:'red', marginBottom:12}}>{error}</div>}
-        <button type="submit" style={buttonStyle}>{isRegister ? 'Daftar' : 'Login'}</button>
+        {error && <div className="error">{error}</div>}
+        <button type="submit" className="btn">{isRegister ? 'Daftar' : 'Login'}</button>
       </form>
 
-      <div style={{marginTop:12}}>
+      <div className="switch">
         {isRegister ? (
           <a href="#" onClick={(e)=>{e.preventDefault(); setIsRegister(false)}}>Sudah punya akun? Masuk</a>
         ) : (
@@ -149,7 +152,7 @@ function Login({ onLoggedIn }) {
         )}
       </div>
 
-      <div style={{marginTop:20, fontSize:12, opacity:.8, lineHeight:1.6}}>
+      <div className="contact-info">
         sms :085798433331 · wa :085603739313 <br/>
         email: rudisusanto1489@gmail.com <br/>
         website: http://www.jinamine.tech.com <br/>
@@ -159,10 +162,7 @@ function Login({ onLoggedIn }) {
   );
 }
 
-
-const inputStyle = { display:'block', width:'100%', padding:'10px 12px', margin:'6px 0 12px 0', border:'1px solid #ddd', borderRadius:8 };
-const buttonStyle = { padding:'10px 14px', border:'1px solid #333', borderRadius:8, cursor:'pointer' };
-
+/* ---------- Dashboard Page ---------- */
 function Dashboard({ API, onNavigate, repairs, setRepairs, setSelected }){
   const token = loadToken();
   useEffect(()=>{
@@ -171,48 +171,48 @@ function Dashboard({ API, onNavigate, repairs, setRepairs, setSelected }){
   }, []);
   return (
     <div>
-      <div style={{display:'grid', gridTemplateColumns:'repeat(auto-fit, minmax(220px, 1fr))', gap:16, marginTop:16}}>
+      <div className="grid-menu">
         <Card title="Buat Permintaan Perbaikan">
-          <button style={buttonStyle} onClick={()=>onNavigate('create')}>Mulai</button>
+          <button className="btn" onClick={()=>onNavigate('create')}>Mulai</button>
         </Card>
         <Card title="Lihat Riwayat Perbaikan">
-          <button style={buttonStyle} onClick={()=>onNavigate('history')}>Buka</button>
+          <button className="btn" onClick={()=>onNavigate('history')}>Buka</button>
         </Card>
         <Card title="Notifikasi">
-          <button style={buttonStyle} onClick={()=>onNavigate('notifications')}>Cek</button>
+          <button className="btn" onClick={()=>onNavigate('notifications')}>Cek</button>
         </Card>
         <Card title="Hubungi Teknisi (WhatsApp)">
-          <a style={buttonStyle} href="#" onClick={async (e)=>{
-            e.preventDefault();
+          <button className="btn" onClick={async ()=>{
             const r = await fetch(`${API}/api/whatsapp`);
             const d = await r.json();
             window.open(d.link, '_blank');
-          }}>Chat</a>
+          }}>Chat</button>
         </Card>
       </div>
-      <h3 style={{marginTop:24, fontWeight:700}}>Status Terakhir:</h3>
+      <h3 className="section-title">Status Terakhir:</h3>
       {repairs.length === 0 ? <div>Belum ada data.</div> : (
-        <div>
-          {repairs.slice(0,1).map(r => (
-            <Card key={r.id} title={r.machine_name}>
-              <div>Status: <b>{r.status}</b></div>
-              <div>Durasi: {r.duration_days} Hari</div>
-              <div style={{marginTop:8}}>
-                <button style={buttonStyle} onClick={()=>{ setSelected(r); onNavigate('detail'); }}>Detail & Upload Bukti</button>
-              </div>
-            </Card>
-          ))}
-        </div>
+        repairs.slice(0,1).map(r => (
+          <Card key={r.id} title={r.machine_name}>
+            <div>Status: <b>{r.status}</b></div>
+            <div>Durasi: {r.duration_days} Hari</div>
+            <div className="mt-8">
+              <button className="btn" onClick={()=>{ setSelected(r); onNavigate('detail'); }}>Detail & Upload Bukti</button>
+            </div>
+          </Card>
+        ))
       )}
     </div>
   );
 }
 
+/* ---------- Create Repair Page ---------- */
 function CreateRepair({ API, onBack, onCreated }){
   const [form, setForm] = useState({ machine_name:'', description:'' });
   const [error, setError] = useState('');
   const token = loadToken();
+
   function onChange(e){ setForm({ ...form, [e.target.name]: e.target.value }); }
+
   async function submit(e){
     e.preventDefault();
     setError('');
@@ -226,24 +226,26 @@ function CreateRepair({ API, onBack, onCreated }){
       onCreated(data);
     }catch(err){ setError(err.message); }
   }
+
   return (
-    <div style={{maxWidth:520, margin:'0 auto'}}>
-      <h3 style={{fontWeight:700}}>Buat Permintaan Perbaikan</h3>
+    <div className="page-form">
+      <h3>Buat Permintaan Perbaikan</h3>
       <form onSubmit={submit}>
         <label>Nama Mesin</label>
-        <input name="machine_name" required value={form.machine_name} onChange={onChange} style={inputStyle} />
+        <input name="machine_name" required value={form.machine_name} onChange={onChange} className="input" />
         <label>Deskripsi</label>
-        <textarea name="description" rows="4" value={form.description} onChange={onChange} style={inputStyle}></textarea>
-        {error && <div style={{color:'red'}}>{error}</div>}
-        <div style={{display:'flex', gap:8}}>
-          <button type="button" style={buttonStyle} onClick={onBack}>Kembali</button>
-          <button type="submit" style={buttonStyle}>Simpan</button>
+        <textarea name="description" rows="4" value={form.description} onChange={onChange} className="input"></textarea>
+        {error && <div className="error">{error}</div>}
+        <div className="btn-group">
+          <button type="button" className="btn" onClick={onBack}>Kembali</button>
+          <button type="submit" className="btn">Simpan</button>
         </div>
       </form>
     </div>
   );
 }
 
+/* ---------- History Page ---------- */
 function History({ API, onBack, setSelected, setPage }){
   const [items, setItems] = useState([]);
   const token = loadToken();
@@ -253,19 +255,20 @@ function History({ API, onBack, setSelected, setPage }){
   }, []);
   return (
     <div>
-      <h3 style={{fontWeight:700}}>Riwayat Perbaikan</h3>
+      <h3 className="section-title">Riwayat Perbaikan</h3>
       {items.map(r => (
         <Card key={r.id} title={r.machine_name}>
           <div>Status: <b>{r.status}</b></div>
           <div>Durasi: {r.duration_days} Hari</div>
-          <button style={buttonStyle} onClick={()=>{ setSelected(r); setPage('detail'); }}>Detail</button>
+          <button className="btn" onClick={()=>{ setSelected(r); setPage('detail'); }}>Detail</button>
         </Card>
       ))}
-      <button style={buttonStyle} onClick={onBack}>Kembali</button>
+      <button className="btn" onClick={onBack}>Kembali</button>
     </div>
   );
 }
 
+/* ---------- Notifications Page ---------- */
 function Notifications({ API, onBack }){
   const [items, setItems] = useState([]);
   const token = loadToken();
@@ -275,21 +278,23 @@ function Notifications({ API, onBack }){
   }, []);
   return (
     <div>
-      <h3 style={{fontWeight:700}}>Notifikasi</h3>
+      <h3 className="section-title">Notifikasi</h3>
       {items.map(n => (
         <Card key={n.id} title={new Date(n.created_at).toLocaleString()}>
           {n.message}
         </Card>
       ))}
-      <button style={buttonStyle} onClick={onBack}>Kembali</button>
+      <button className="btn" onClick={onBack}>Kembali</button>
     </div>
   );
 }
 
+/* ---------- Detail Page ---------- */
 function Detail({ API, onBack, selected }){
   const [data, setData] = useState(null);
   const [status, setStatus] = useState('');
   const token = loadToken();
+
   useEffect(()=>{
     if (!selected) return;
     fetch(`${API}/api/repairs/${selected.id}`, { headers:{ Authorization: `Bearer ${token}` }})
@@ -321,23 +326,23 @@ function Detail({ API, onBack, selected }){
   if (!data) return <div>Memuat...</div>;
   return (
     <div>
-      <h3 style={{fontWeight:700}}>{data.machine_name}</h3>
+      <h3 className="section-title">{data.machine_name}</h3>
       <Card title="Status">
         <div>Current: <b>{data.status}</b></div>
-        <input value={status} onChange={e=>setStatus(e.target.value)} style={inputStyle} />
-        <button style={buttonStyle} onClick={updateStatus}>Simpan Status</button>
+        <input value={status} onChange={e=>setStatus(e.target.value)} className="input" />
+        <button className="btn" onClick={updateStatus}>Simpan Status</button>
       </Card>
       <Card title="Laporan / Bukti pengerjaan">
         <input type="file" onChange={uploadFile} />
-        <div style={{marginTop:12}}>
+        <div className="mt-12">
           {(data.reports || []).map(r => (
-            <div key={r.id} style={{marginBottom:8}}>
+            <div key={r.id} className="report-item">
               <a href={`${API}${r.url}`} target="_blank" rel="noreferrer">{r.filename}</a>
             </div>
           ))}
         </div>
       </Card>
-      <button style={buttonStyle} onClick={onBack}>Kembali</button>
+      <button className="btn" onClick={onBack}>Kembali</button>
     </div>
   );
 }
